@@ -94,7 +94,7 @@ $hasServerConfig = Test-Path -LiteralPath $serverConfigPath -PathType Leaf
 if ($hasServerConfig) {
     $serverConfig = Get-Content -LiteralPath $serverConfigPath -Raw | ConvertFrom-Json
 } else {
-    Write-Host 'No private deployment config. Skipping the server name and slot checks.'
+    $serverConfig = Get-Content -LiteralPath (Join-Path $ProjectRoot 'server\server.example.json') -Raw | ConvertFrom-Json
 }
 $missionHeaderText = Get-Content -LiteralPath (Join-Path $ProjectRoot 'ComHub_Frontline\Missions\CH_Frontline_Test.conf') -Raw
 $frontlineProjectText = Get-Content -LiteralPath (Join-Path $ProjectRoot 'ComHub_Frontline\ComHub_Frontline.gproj') -Raw
@@ -103,12 +103,12 @@ $coeTexturePath = Join-Path $ProjectRoot 'ComHub_Frontline\UI\Textures\Factions\
 $coeTextureMetaPath = "$coeTexturePath.meta"
 $workshopThumbnailPath = Join-Path $ProjectRoot 'ComHub_Frontline\thumbnail.png'
 $releaseNotePath = Join-Path $ProjectRoot 'frontline-1.4.1-change-note.txt'
-if ($hasServerConfig -and $serverConfig.game.maxPlayers -ne 128) { $errors.Add('Dedicated server must expose the verified Reforger maximum of 128 player slots.') }
+if ($serverConfig.game.maxPlayers -ne 128) { $errors.Add('Dedicated server must expose the verified Reforger maximum of 128 player slots.') }
 if ($missionHeaderText -notmatch '\bm_iPlayerCount\s+128\b') { $errors.Add('Mission header must advertise 128 players.') }
 if ($missionHeaderText -notmatch 'm_sName\s+"Attack on Chevron of Everon Oil Corporation"') { $errors.Add('Mission header must expose the COE game-mode name.') }
 if ([regex]::Match($missionHeaderText, 'm_sName\s+"([^"]+)"').Groups[1].Value.Length -gt 50) { $errors.Add('Mission header scenario name must not exceed the Workshop 50-character limit.') }
 if ($frontlineProjectText -notmatch 'TITLE\s+"Attack on Chevron of Everon"') { $errors.Add('Workshop project title must use the publish-safe COE title.') }
-if ($hasServerConfig -and $serverConfig.game.name -ne 'Attack on Chevron of Everon Oil Corporation | 128P Test') { $errors.Add('Dedicated-server browser name must expose the COE game-mode name.') }
+if ($serverConfig.game.name -ne 'Attack on Chevron of Everon Oil Corporation | 128P Test') { $errors.Add('Dedicated-server browser name must expose the COE game-mode name.') }
 if (-not (Test-Path -LiteralPath $coeTexturePath -PathType Leaf) -or -not (Test-Path -LiteralPath $coeTextureMetaPath -PathType Leaf)) { $errors.Add('COE faction logo is missing its imported EDDS texture or metadata.') }
 if (-not (Test-Path -LiteralPath $workshopThumbnailPath -PathType Leaf)) { $errors.Add('COE Workshop thumbnail is missing.') }
 if (-not (Test-Path -LiteralPath $releaseNotePath -PathType Leaf)) { $errors.Add('Frontline 1.4.1 release note is missing.') }

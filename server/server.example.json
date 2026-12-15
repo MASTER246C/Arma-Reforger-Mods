@@ -1,0 +1,53 @@
+{
+  "bindPort": 2001,
+  "publicPort": 2001,
+  "a2s": {
+    "address": "0.0.0.0",
+    "port": 17777
+  },
+  "game": {
+    "name": "Attack on Chevron of Everon Oil Corporation | 128P Test",
+    "password": "",
+    "passwordAdmin": "",
+    "admins": [],
+    "scenarioId": "{FA6B810BBCBBD8F3}Missions/CH_Frontline_Test.conf",
+    "maxPlayers": 128,
+    "visible": true,
+    "crossPlatform": true,
+    "gameProperties": {
+      "serverMaxViewDistance": 1600,
+      "serverMinGrassDistance": 50,
+      "networkViewDistance": 1000,
+      "disableThirdPerson": false,
+      "fastValidation": true,
+      "battlEye": true,
+      "VONDisableUI": false,
+      "VONDisableDirectSpeechUI": false,
+      "VONCanTransmitCrossFaction": false
+    },
+    "mods": [
+      {
+        "modId": "B804EDF09AAE4DA6",
+        "name": "Community Hub - Core",
+        "version": "1.4.1"
+      },
+      {
+        "modId": "AAE41D8E08DF6FFD",
+        "name": "Community Hub - Performance",
+        "version": "1.0.0"
+      },
+      {
+        "modId": "F89FB9DC72B83EBB",
+        "name": "Attack on Chevron of Everon",
+        "version": "1.4.1"
+      }
+    ]
+  },
+  "operating": {
+    "lobbyPlayerSynchronise": true,
+    "joinQueue": {
+      "maxSize": 8
+    }
+  },
+  "bindAddress": "0.0.0.0"
+}
