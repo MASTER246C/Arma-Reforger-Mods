@@ -1,0 +1,23 @@
+SCR_FactionManager : "{A242612865F2A48E}Prefabs/MP/Managers/Factions/FactionManager_Base.et" {
+ ID "E0A5EA35A75840FD"
+ Factions {
+  SCR_Faction "{1DABD337198746F1}" : "{5EB46557DF2AA24F}Configs/Factions/US.conf" {
+   m_bIsPlayable 1
+  }
+  SCR_Faction "{1218127FE8ED4617}" : "{09727032415AC39B}Configs/Factions/USSR.conf" {
+   m_bIsPlayable 1
+  }
+  SCR_Faction "{34C9FF2440BB46B9}" : "{8053DB656DD18B14}Configs/Factions/FIA.conf" {
+   UIInfo SCR_FactionUIInfo "{C0E01A7F9B3D4621}" {
+    Name "COE"
+    Icon "{3F1A9162113F3736}UI/Textures/Factions/COE_Oil_Logo_UI.edds"
+    m_sNameUpper "COE"
+   }
+   m_sFactionFlag "{3F1A9162113F3736}UI/Textures/Factions/COE_Oil_Logo_UI.edds"
+   m_bIsPlayable 1
+  }
+  SCR_Faction "{9F5C6403B2A817DE}" : "{3FA20B01D950D31F}Configs/Factions/CIV.conf" {
+   m_bIsPlayable 0
+  }
+ }
+}

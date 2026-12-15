@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "authority": "server",
+  "initialHeavyReserve": { "oilBarrels": 32, "maximumHeavyItems": 2, "allowedChoices": ["2 tanks", "2 helicopters", "1 tank and 1 helicopter"], "tanks": 2, "helicopters": 2, "replenishes": false },
+  "heavyReplacementCutoff": {
+    "condition": "BLUFOR and REDFOR each own at least one captured forward base",
+    "existingAssetsPersistUntilLost": true
+  },
+  "persistentSuppliedCapabilities": ["faction infantry weapons", "machine guns", "launchers", "mines and IEDs", "technicals", "fortifications", "ambushes"],
+  "serverFixedSupplyCosts": { "mineOrIed": 10, "infantryKit": 20, "fortification": 35, "factionLauncher": 50, "lightTransport": 60, "technical": 100, "tank": 500, "helicopter": 500 },
+  "explosiveEconomy": "mines and IEDs are intentionally FIA's cheapest combat purchase",
+  "forceStyle": "fewer well-equipped insurgents, below conventional NATO/Russian strength",
+  "maximumActiveQrfPerFront": 1,
+  "recoveryCooldownSeconds": 900,
+  "permanentDefeatRequires": ["zero FIA bases", "zero living FIA camps", "zero living FIA caches", "zero living FIA cells"],
+  "loadShedding": {
+    "under20Fps": 1,
+    "under30Fps": 2,
+    "under40Fps": 3,
+    "atLeast40Fps": 5,
+    "unit": "maximum physical FIA cells",
+    "protectedFromFirstPass": "base defense cells",
+    "criticalUnder15Fps": "non-engaged base defense cells may abstract; engaged cells never despawn"
+  }
+}

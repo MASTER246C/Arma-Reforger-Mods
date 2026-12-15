@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "scenario": "ch_frontline_oil_war_128p_highway_test",
+  "world": "Eden vanilla terrain subscene",
+  "playerCapacity": { "total": 128, "BLUFOR": 58, "REDFOR": 58, "FIA": 12, "groupPolicy": "one large temporary group per faction" },
+  "bindingStrategy": "twelve authored Community Hub sector entities with CH_FrontlineSectorComponent",
+  "dominationHoldSeconds": 600,
+  "captureSeconds": 333,
+  "capturePopulationPolicy": {
+    "testMinimumAttackers": 1,
+    "plannedLiveMinimumAttackers": 2,
+    "plannedLowPopulationException": "allow one attacker when total online population is 3 or fewer",
+    "activeBuild": "testMinimumAttackers"
+  },
+  "stabilizationSeconds": 90,
+  "routeRules": {
+    "opening": "US and USSR advance on separate connected highway lanes",
+    "junction": "FIA_BASE_02 is Highway Control at the established Morton junction, grid 068 047",
+    "mainAfterJunction": ["FIA_BASE_03", "FIA_MAIN_ROUTE_01", "FIA_BASE_04"],
+    "optionalAfterJunction": ["FIA_EAST_01", "FIA_EAST_02"],
+    "optionalOutliersBlockMainAdvance": false,
+    "currentObjectiveMarkers": {
+      "visibility": "faction",
+      "attack": "always show the next connected route objective for US and USSR",
+      "defend": "show separately and simultaneously while an owned base has live enemy capture progress",
+      "fia": "show the current US and USSR advance targets so COE can disrupt both fronts",
+      "testAlertThresholdAttackers": 1,
+      "plannedLiveAlertThresholdAttackers": 2
+    }
+  },
+  "bases": [
+    { "id": "BLUFOR_HQ", "name": "US Lamentin Coastal HQ", "role": "BLUFOR_HOME_HQ", "strategicSite": "PORT", "initialOwner": "BLUFOR", "neighbors": ["FIA_BASE_01"], "supply": { "initial": 9000, "capacity": 10000, "perMinute": 500, "rule": "only while owned by BLUFOR" }, "oil": { "initialBarrels": 0, "capacity": 100, "homeDeliveryBarrelsPerHour": 32, "source": "President MASTER246C" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [1660, 69.281, 5800] } },
+    { "id": "FIA_BASE_01", "name": "US Route 1 - Le Moule", "role": "FORWARD", "strategicSite": "SUPPLY_DEPOT", "initialOwner": "FIA", "neighbors": ["BLUFOR_HQ", "FIA_US_ROUTE_02"], "supply": { "initial": 2200, "capacity": 3000, "perMinute": 100, "rule": "only while FIA owned" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [3300, 0, 5350] } },
+    { "id": "FIA_US_ROUTE_02", "name": "US Route 2 - Morton West", "role": "FORWARD", "strategicSite": "RADIO_TOWER", "initialOwner": "FIA", "neighbors": ["FIA_BASE_01", "FIA_BASE_02"], "supply": { "initial": 1700, "capacity": 2400, "perMinute": 75, "rule": "only while FIA owned" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [5150, 0, 4050] } },
+    { "id": "FIA_RED_ROUTE_01", "name": "USSR Route 1 - Saint-Pierre North", "role": "FORWARD", "strategicSite": "SUPPLY_DEPOT", "initialOwner": "FIA", "neighbors": ["REDFOR_HQ", "FIA_RED_ROUTE_02"], "supply": { "initial": 2200, "capacity": 3000, "perMinute": 100, "rule": "only while FIA owned" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [8700, 0, 2700] } },
+    { "id": "FIA_RED_ROUTE_02", "name": "USSR Route 2 - Morton East", "role": "FORWARD", "strategicSite": "RADIO_TOWER", "initialOwner": "FIA", "neighbors": ["FIA_RED_ROUTE_01", "FIA_BASE_02"], "supply": { "initial": 1700, "capacity": 2400, "perMinute": 75, "rule": "only while FIA owned" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [7600, 0, 3900] } },
+    { "id": "FIA_BASE_02", "name": "Highway Control - Morton Junction", "role": "FORWARD", "strategicSite": "FACTORY", "initialOwner": "FIA", "neighbors": ["FIA_US_ROUTE_02", "FIA_RED_ROUTE_02", "FIA_BASE_03", "FIA_EAST_01", "FIA_EAST_02"], "supply": { "initial": 3000, "capacity": 4000, "perMinute": 175, "rule": "only while FIA owned" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [6800, 0, 4700] } },
+    { "id": "FIA_BASE_03", "name": "Chotain Oil Refinery", "role": "FORWARD", "strategicSite": "ARMOR_YARD", "initialOwner": "FIA", "neighbors": ["FIA_BASE_02", "FIA_MAIN_ROUTE_01"], "supply": { "initial": 3400, "capacity": 4500, "perMinute": 200, "rule": "only while FIA owned" }, "oil": { "initialBarrels": 20, "capacity": 100, "perMinute": 1 }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [6650, 155, 6500] } },
+    { "id": "FIA_MAIN_ROUTE_01", "name": "Montignac Highway", "role": "FORWARD", "strategicSite": "ARMORY", "initialOwner": "FIA", "neighbors": ["FIA_BASE_03", "FIA_BASE_04"], "supply": { "initial": 2200, "capacity": 3000, "perMinute": 100, "rule": "only while FIA owned" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [4550, 0, 7200] } },
+    { "id": "FIA_BASE_04", "name": "COE Airport Main Base", "role": "FORWARD", "strategicSite": "AIRFIELD", "initialOwner": "FIA", "neighbors": ["FIA_MAIN_ROUTE_01"], "supply": { "initial": 7000, "capacity": 9000, "perMinute": 450, "rule": "only while COE owned" }, "oil": { "initialBarrels": 32, "capacity": 100, "homeDeliveryBarrelsPerHour": 32, "source": "government oil workers" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [4900.95, 28.595, 11787.41] } },
+    { "id": "FIA_EAST_01", "name": "Entre-Deux East Outlier", "role": "FORWARD", "strategicSite": "SUPPLY_DEPOT", "initialOwner": "FIA", "neighbors": ["FIA_BASE_02"], "supply": { "initial": 1700, "capacity": 2400, "perMinute": 75, "rule": "only while FIA owned" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [6200, 0, 6464] } },
+    { "id": "FIA_EAST_02", "name": "Provins East Outlier", "role": "FORWARD", "strategicSite": "RADIO_TOWER", "initialOwner": "FIA", "neighbors": ["FIA_BASE_02"], "supply": { "initial": 1700, "capacity": 2400, "perMinute": 75, "rule": "only while FIA owned" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [7450, 0, 7250] } },
+    { "id": "REDFOR_HQ", "name": "USSR Saint-Pierre Coastal HQ", "role": "REDFOR_HOME_HQ", "strategicSite": "PORT", "initialOwner": "REDFOR", "neighbors": ["FIA_RED_ROUTE_01"], "supply": { "initial": 9000, "capacity": 10000, "perMinute": 500, "rule": "only while owned by REDFOR" }, "oil": { "initialBarrels": 0, "capacity": 100, "homeDeliveryBarrelsPerHour": 32, "source": "Mother Russia" }, "worldBinding": { "component": "CH_FrontlineSectorComponent", "position": [9689.01, 14.024, 1658.482] } }
+  ]
+}

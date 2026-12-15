@@ -1,0 +1,11 @@
+ScriptModel {
+ ID "C410000000000A01"
+ Model "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+ Type 2
+ components {
+  RplComponent "{C410000000000A02}" {
+  }
+  CH_OilCargoVisualComponent "{C410000000000A03}" {
+  }
+ }
+}

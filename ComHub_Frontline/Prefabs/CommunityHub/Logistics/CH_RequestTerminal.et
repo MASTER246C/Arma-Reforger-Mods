@@ -1,0 +1,161 @@
+GenericEntity : "{F287B6C31BFC28AA}Prefabs/Structures/Military/CamoNets/FIA/CamoNet_Tent_FIA_01_V1.et" {
+ ID "6A442130A8861BBB"
+ components {
+  CH_LogisticsTerminalComponent "{C410000000000402}" {
+  }
+  ActionsManagerComponent "{C410000000000403}" {
+   ActionContexts {
+    UserActionContext "{C410000000000404}" {
+     UIInfo UIInfo "{C410000000000412}" {
+      Name "Community Hub Logistics"
+     }
+     ContextName "CH_BUILD"
+     Position PointInfo "{C410000000000405}" {
+      Offset 0 1.2 0
+     }
+     Radius 6
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    CH_BuildArsenalUserAction "{C410000000000406}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C410000000000407}" {
+      Name "Build Arsenal (200 supplies)"
+     }
+     VisibilityRange 6
+    }
+    CH_BuildHelipadUserAction "{C410000000000408}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C410000000000409}" {
+      Name "Build Helipad (200 supplies)"
+     }
+     VisibilityRange 6
+    }
+    CH_BuildRepairWorkshopUserAction "{C41000000000040A}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C41000000000040B}" {
+      Name "Build Repair Workshop (250 supplies)"
+     }
+     VisibilityRange 6
+    }
+    CH_BuildOilStorageUserAction "{C41000000000040C}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C41000000000040D}" {
+      Name "Build Oil Storage (150 supplies)"
+     }
+     VisibilityRange 6
+    }
+    CH_BuildRadioRelayUserAction "{C41000000000041B}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C41000000000041C}" {
+      Name "Build Radio Relay (300 supplies + 1 oil first hour)"
+     }
+     VisibilityRange 6
+    }
+    CH_ServiceRadioRelayUserAction "{C41000000000041D}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C41000000000041E}" {
+      Name "Restart / Prepay Radio Relay (1 oil per hour)"
+     }
+     VisibilityRange 6
+    }
+    CH_ShowBaseEconomyStatusUserAction "{C41000000000041F}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C410000000000420}" {
+      Name "Check Base Supply Storage, Oil and Relay"
+     }
+     VisibilityRange 6
+    }
+    CH_CollectOilBarrelUserAction "{C41000000000040E}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C41000000000040F}" {
+      Name "Carry 1 Oil Barrel by Hand"
+     }
+     VisibilityRange 6
+    }
+    CH_DepositOilBarrelUserAction "{C410000000000410}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C410000000000411}" {
+      Name "Deposit Carried Oil Barrel"
+     }
+     VisibilityRange 6
+    }
+    CH_LoadVehicleOilUserAction "{C410000000000423}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C410000000000424}" {
+      Name "Load 1 Oil Barrel into Nearby Supply Truck (16 max)"
+     }
+     VisibilityRange 6
+    }
+    CH_UnloadVehicleOilUserAction "{C410000000000425}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C410000000000426}" {
+      Name "Unload 1 Oil Barrel from Nearby Supply Truck"
+     }
+     VisibilityRange 6
+    }
+    CH_SellVehicleOilUserAction "{C410000000000427}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C410000000000428}" {
+      Name "Sell 1 Transported Oil Barrel at Home FOB (10 credits)"
+     }
+     VisibilityRange 6
+    }
+    CH_RequestLightTransportUserAction "{C410000000000417}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C410000000000418}" {
+      Name "Request Light Transport (75 supplies, empty)"
+     }
+     VisibilityRange 6
+    }
+    CH_RequestSupplyTruckUserAction "{C410000000000419}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C41000000000041A}" {
+      Name "Request Supply Truck (125 supplies, empty)"
+     }
+     VisibilityRange 6
+    }
+    CH_RequestArmoredVehicleUserAction "{C410000000000421}" {
+     ParentContextList {
+      "CH_BUILD"
+     }
+     UIInfo UIInfo "{C410000000000422}" {
+      Name "Request US LAV-25 APC (10 oil, shared armor cap 2)"
+     }
+     VisibilityRange 6
+    }
+   }
+  }
+  RplComponent "{C410000000000401}" {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C410000000000004}Prefabs/CommunityHub/Logistics/CH_RequestTerminal.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+ }
+}

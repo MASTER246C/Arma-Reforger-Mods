@@ -1,0 +1,51 @@
+GenericEntity : "{3D72BF835223B352}Prefabs/Compositions/Slotted/SlotFlatSmall/VehicleMaintenance_S_FIA_01.et" {
+ ID "C410000000000900"
+ components {
+  CH_LogisticsTerminalComponent "{C410000000000901}" {
+  }
+  ActionsManagerComponent "{C410000000000902}" {
+   ActionContexts {
+    UserActionContext "{C410000000000903}" {
+     UIInfo UIInfo "{C410000000000904}" {
+      Name "Community Hub Vehicle Requests"
+     }
+     ContextName "CH_WORKSHOP_REQUEST"
+     Position PointInfo "{C410000000000905}" {
+      Offset 0 1.2 0
+     }
+     Radius 10
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    CH_RequestLightTransportUserAction "{C410000000000906}" {
+     ParentContextList {
+      "CH_WORKSHOP_REQUEST"
+     }
+     UIInfo UIInfo "{C410000000000907}" {
+      Name "Request COE Light Vehicle (75 supplies)"
+     }
+     VisibilityRange 10
+    }
+    CH_RequestSupplyTruckUserAction "{C410000000000908}" {
+     ParentContextList {
+      "CH_WORKSHOP_REQUEST"
+     }
+     UIInfo UIInfo "{C410000000000909}" {
+      Name "Request COE Supply Truck (125 supplies, empty)"
+     }
+     VisibilityRange 10
+    }
+    CH_RequestArmoredVehicleUserAction "{C41000000000090A}" {
+     ParentContextList {
+      "CH_WORKSHOP_REQUEST"
+     }
+     UIInfo UIInfo "{C41000000000090B}" {
+      Name "Request COE BTR-70 APC (10 oil, shared armor cap 2)"
+     }
+     VisibilityRange 10
+    }
+   }
+  }
+ }
+}

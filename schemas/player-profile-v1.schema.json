@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "comhub://schemas/player-profile-v1",
+  "title": "Community Hub player profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "identityId", "totalPlaySeconds", "reputationPoints", "earnedCurrency", "prestigeLevel", "achievements", "permanentLicenseIds"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "identityId": { "type": "string", "minLength": 1 },
+    "lastKnownName": { "type": "string" },
+    "totalPlaySeconds": { "type": "integer", "minimum": 0 },
+    "reputationPoints": { "type": "integer", "minimum": 0 },
+    "earnedCurrency": { "type": "integer", "minimum": 0 },
+    "prestigeLevel": { "type": "integer", "minimum": 0 },
+    "achievements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["achievementId", "unlockedAtUnix", "progress"],
+        "properties": {
+          "achievementId": { "type": "string", "minLength": 1 },
+          "unlockedAtUnix": { "type": "integer", "minimum": 0 },
+          "progress": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "permanentLicenseIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}
+

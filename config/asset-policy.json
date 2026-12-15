@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "authority": "server",
+  "rankAffectsAssetAccess": false,
+  "requirements": {
+    "starter": ["INFANTRY_KIT", "FACTION_LAUNCHER", "SUPPLY_TRUCK", "LIGHT_TRANSPORT"],
+    "oneConnectedCapture": ["TECHNICAL", "FORTIFICATION", "MINE_OR_IED"],
+    "twoConnectedCapturesAndFactoryOrArmorYard": ["APC"],
+    "twoConnectedCapturesAndArmorYard": ["TANK"],
+    "twoConnectedCapturesAndAirfield": ["HELICOPTER"],
+    "fourConnectedCapturesAndFactory": ["ARTILLERY"]
+  },
+  "requestBaseMustBe": ["owned", "connectedToHomeHQ", "stabilized"],
+  "currency": {
+    "facilities": "supply",
+    "unarmedCivilianAndSupportVehicles": "supply",
+    "armedVehiclesArmorArtilleryAndAircraft": "oilBarrels"
+  },
+  "serverFixedCosts": {
+    "supply": { "infantryKit": 25, "factionLauncher": 75, "lightTransport": 75, "supplyTruck": 125, "fortification": 50, "mineOrIed": 25 },
+    "oilBarrels": { "technical": 5, "apc": 10, "tank": 16, "helicopter": 12, "artillery": 14 }
+  },
+  "vehicleCaps": {
+    "BLUFOR": { "helicopters": 3, "armor": 2 },
+    "REDFOR": { "helicopters": 3, "armor": 2 },
+    "FIA": { "helicopters": 2, "armor": 2 }
+  },
+  "deduction": "atomic-idempotent"
+}

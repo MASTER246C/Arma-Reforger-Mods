@@ -1,0 +1,172 @@
+SCR_AIWorld CH_AIWorld : "{70CCCF16487C927F}Prefabs/AI/SCR_AIWorld_Eden.et" {
+ components {
+  NavmeshWorldComponent "{5584F30E67F617AD}" {
+   NavmeshSettings NavmeshWorld "{50FC63BEBE3973C5}" {
+    NavmeshFilesConfig BaseNavmeshFilesConfig "{5AF8B9A1D80D8DFA}" : "{568C7122442FC9F2}Configs/Navmesh/Navmesh_CTI_Campaign_Eden_Soldier.conf" {
+    }
+   }
+  }
+  NavmeshWorldComponent "{5584F30EEFEE1223}" {
+   NavmeshSettings ChimeraNavmeshWorld "{50FC63BEBE3973C5}" {
+    NavmeshFilesConfig BaseNavmeshFilesConfig "{598EDE772036D79B}" : "{A3D6AEFB172D819C}Configs/Navmesh/Navmesh_CTI_Campaign_Eden_Vehicle.conf" {
+    }
+   }
+  }
+ }
+ coords 4900.95 28.595 11787.41
+}
+PerceptionManager CH_PerceptionManager : "{028DAEAD63E056BE}Prefabs/World/Game/PerceptionManager.et" {
+ coords 4900.95 28.595 11787.41
+}
+SCR_BaseGameMode CH_FrontlineGameMode1 : "{1B6C9BC044DA3B21}Prefabs/MP/Modes/TeamDeathmatch/GameMode_TeamDeathmatch_Selection.et" {
+ components {
+  CH_FrontlineGameModeComponent "{C4D2A4B1F0E00001}" {
+  }
+  SCR_MapMarkerManagerComponent "{C4D2A4B1F0E00002}" {
+  }
+ }
+ coords 6389.753 160.124 6464.335
+}
+SCR_FactionManager CH_FactionManager_USxUSSRxFIA1 : "{CBF1F615C58347A8}Prefabs/MP/Managers/Factions/CH_FactionManager_USxUSSRxFIA.et" {
+ coords 6396.427 160.419 6461.039
+}
+$grp GenericEntity {
+ CH_Sector_BLUFOR_HQ {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E10001}" {
+    m_sBaseId "BLUFOR_HQ"
+    m_fCaptureRadius 100
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 1660 69.281 5800
+ }
+ CH_Sector_FIA_BASE_01 {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E10002}" {
+    m_sBaseId "FIA_BASE_01"
+    m_fCaptureRadius 75
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 3300 0 5350
+ }
+ CH_Sector_FIA_US_ROUTE_02 {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E11007}" {
+    m_sBaseId "FIA_US_ROUTE_02"
+    m_fCaptureRadius 75
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 5150 0 4050
+ }
+ CH_Sector_FIA_RED_ROUTE_01 {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E11008}" {
+    m_sBaseId "FIA_RED_ROUTE_01"
+    m_fCaptureRadius 75
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 8700 0 2700
+ }
+ CH_Sector_FIA_RED_ROUTE_02 {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E11009}" {
+    m_sBaseId "FIA_RED_ROUTE_02"
+    m_fCaptureRadius 75
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 7600 0 3900
+ }
+ CH_Sector_FIA_BASE_02 {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E10003}" {
+    m_sBaseId "FIA_BASE_02"
+    m_fCaptureRadius 85
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 6800 0 4700
+ }
+ CH_Sector_FIA_BASE_03 {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E10004}" {
+    m_sBaseId "FIA_BASE_03"
+    m_fCaptureRadius 75
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 6650 155 6500
+ }
+ CH_Sector_FIA_BASE_04 {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E10005}" {
+    m_sBaseId "FIA_BASE_04"
+    m_fCaptureRadius 120
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 4900.95 28.595 11787.41
+ }
+ CH_Sector_FIA_MAIN_ROUTE_01 {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E11010}" {
+    m_sBaseId "FIA_MAIN_ROUTE_01"
+    m_fCaptureRadius 85
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 4550 0 7200
+ }
+ CH_Sector_FIA_EAST_01 {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E11011}" {
+    m_sBaseId "FIA_EAST_01"
+    m_fCaptureRadius 75
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 6200 0 6464
+ }
+ CH_Sector_FIA_EAST_02 {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E11012}" {
+    m_sBaseId "FIA_EAST_02"
+    m_fCaptureRadius 75
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 7450 0 7250
+ }
+ CH_Sector_REDFOR_HQ {
+  components {
+   CH_FrontlineSectorComponent "{C4D2A4B1F0E10006}" {
+    m_sBaseId "REDFOR_HQ"
+    m_fCaptureRadius 100
+    m_fScanIntervalSeconds 2
+   }
+  }
+  coords 9689.01 14.024 1658.482
+ }
+}
+SCR_LoadoutManager CH_LoadoutManager_USxUSSRxFIA1 : "{3C298DDEFFB04AD3}Prefabs/MP/Managers/Loadouts/CH_LoadoutManager_USxUSSRxFIA.et" {
+ coords 6409.559 161.454 6449.463
+}
+SCR_SpawnPoint : "{4FEA25583D0975F7}Prefabs/MP/Spawning/SpawnPoint_USSR.et" {
+ coords 9750 15 1710
+ m_bShowInDeployMapOnly 1
+}
+$grp SCR_SpawnPoint : "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et" {
+ {
+  coords 1710 75.376 5760
+  m_bShowInDeployMapOnly 1
+ }
+ CH_SpawnPoint_FIA_Airport {
+  coords 4950 29 11740
+  m_sFaction "FIA"
+  m_bShowInDeployMapOnly 1
+ }
+}

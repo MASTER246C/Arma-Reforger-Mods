@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "comhub://schemas/organization-v1",
+  "title": "Community Hub permanent organization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "organizationId", "displayName", "tag", "type", "factionAffinity", "creatorIdentityId", "createdAtUnix", "members"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "organizationId": { "type": "string", "minLength": 1 },
+    "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "tag": { "type": "string", "minLength": 1, "maxLength": 8 },
+    "type": { "enum": ["SQUAD", "MILSIM", "GANG", "COMMUNITY"] },
+    "factionAffinity": { "enum": ["NONE", "BLUFOR", "REDFOR", "FIA"] },
+    "creatorIdentityId": { "type": "string", "minLength": 1 },
+    "createdAtUnix": { "type": "integer", "minimum": 0 },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["identityId", "role", "joinedAtUnix"],
+        "properties": {
+          "identityId": { "type": "string", "minLength": 1 },
+          "role": { "enum": ["RECRUIT", "MEMBER", "OFFICER", "LEADER"] },
+          "joinedAtUnix": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,21 @@
+# Workbench-generated and local-only data
+*.log
+*.tmp
+*.bak
+temp/
+profile/
+logs/
+build/
+resourceDatabase.rdb
+.idea/
+.vscode/
+
+# Packages are generated into outputs, not committed beside source.
+*.zip
+*.tar.gz
+
+# Private operations and generated packages
+deploy/
+backups/
+*.pak
+.env*

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "authority": "server",
+  "design": {
+    "supplies": "build facilities and field-base infrastructure",
+    "oilBarrels": "armed vehicles, armor, artillery, and aircraft currency deposited at an owned base with an oil storage and request tent",
+    "supplyVehicles": "civilian, unarmed, light transport, and supply trucks use supplies instead of oil",
+    "placement": "safe fixed pads around each request tent for the first playable test",
+    "capturedBases": "construction activates after ownership stabilization"
+  },
+  "supply": {
+    "defaultForwardStartingBalance": 1100,
+    "defaultForwardCapacity": 1600,
+    "defaultForwardProductionPerMinute": 50,
+    "conventionalHomeHq": { "startingBalance": 9000, "capacity": 10000, "productionPerMinute": 500, "testTruckLoadEquivalent": 100, "truckLoadsPerMinuteEquivalent": 5 },
+    "fiaAirportMain": { "startingBalance": 7000, "capacity": 9000, "productionPerMinute": 450 },
+    "fiaOwnedSectorsProduce": true,
+    "originalHomeHqProducesWhileHomeOwned": true
+  },
+  "vehicleCargo": {
+    "transferBatch": 100,
+    "interactionRadiusMeters": 15,
+    "nativeSupplyContainersPreferred": true,
+    "fallbackAppliesToEveryBaseVehicle": true,
+    "capacities": {
+      "supplyTruck": 1000,
+      "utilityTruckOrVan": 600,
+      "lightVehicle": 250,
+      "armoredOrTracked": 150,
+      "helicopter": 150,
+      "airplane": 100
+    },
+    "destroyedVehicleCargoIsLost": true,
+    "authority": "server",
+    "sourceDebitAndDestinationCreditAreAtomic": true
+  },
+  "baseEconomy": {
+    "supplyAuthority": "vanilla SCR_ResourceComponent on the default supply-storage yard",
+    "requestTentHasSupplyInventory": false,
+    "requestTentOnlySubmitsBuildAndVehicleRequests": true,
+    "registeredObjectsShareBaseId": ["requestTent", "arsenal", "helipad", "repairWorkshop", "oilStorage", "radioRelay", "oilProductionMarker"],
+    "unregisteredObjectsResolveBySectorRadius": true
+  },
+  "facilities": {
+    "requestTent": { "supplyCost": 0, "onePerBase": true },
+    "arsenal": { "supplyCost": 200, "onePerBase": true },
+    "helipad": { "supplyCost": 200, "onePerBase": true },
+    "repairWorkshop": { "supplyCost": 250, "onePerBase": true, "vehicleRequests": ["lightTransport", "supplyTruck", "apc"], "standaloneDirectActions": true },
+    "oilStorage": { "supplyCost": 150, "onePerBase": true },
+    "radioRelay": { "supplyCost": 300, "onePerApprovedSite": true, "firstHourRequiresOil": true }
+  },
+  "radioRelay": {
+    "approvedSiteCount": 7,
+    "approvedBaseIds": ["BLUFOR_HQ", "REDFOR_HQ", "FIA_BASE_02", "FIA_BASE_03", "FIA_MAIN_ROUTE_01", "FIA_BASE_04", "FIA_EAST_02"],
+    "coverageRadiusMeters": 7500,
+    "coverageValidation": { "area": "operational test square", "gridSpacingMeters": 250, "minimumPercent": 99, "calculatedPercent": 99.96 },
+    "upkeepOilPerHour": 1,
+    "upkeepIntervalMinutes": 60,
+    "offlineWhenUnpaid": true,
+    "automaticRetryMinutes": 1,
+    "disabledOnCaptureUntilRefueled": true,
+    "mapMarkerShowsState": true
+  },
+  "oil": {
+    "barrelValue": 1,
+    "capacityPerBase": 100,
+    "productionPerMinute": 1,
+    "producerBaseIds": ["FIA_BASE_03"],
+    "producerNames": ["Chotain Oil Refinery"],
+    "requiresOwnedConnectedStabilizedBase": true,
+    "requiresOilStorageForDeposit": true,
+    "vehicleCargo": {
+      "supportedVehicles": ["M923A1_transport", "Ural4320_transport", "Ural4320_FIA_transport"],
+      "capacityBarrels": 16,
+      "transferBatchBarrels": 1,
+      "interactionRadiusMeters": 15,
+      "oneVisibleBarrelPerUnit": true,
+      "pickupRequiresProducerOrOilStorage": true,
+      "unloadRequiresOilStorage": true,
+      "destroyedVehicleCargoIsLost": true,
+      "authority": "server",
+      "sourceDebitAndDestinationCreditAreAtomic": true
+    },
+    "homeDelivery": {
+      "intervalMinutes": 60,
+      "barrelsPerFaction": 32,
+      "requiresOriginalOwner": true,
+      "BLUFOR": { "baseId": "BLUFOR_HQ", "source": "President MASTER246C" },
+      "REDFOR": { "baseId": "REDFOR_HQ", "source": "Mother Russia" },
+      "FIA": { "baseId": "FIA_BASE_04", "source": "government oil workers", "initialBarrels": 32 }
+    }
+  },
+  "vehicleCaps": {
+    "BLUFOR": { "helicopters": 3, "armor": 2 },
+    "REDFOR": { "helicopters": 3, "armor": 2 },
+    "FIA": { "helicopters": 2, "armor": 1 }
+  },
+  "vehicleSupplyCosts": {
+    "civilianOrUnarmedCar": 75,
+    "lightTransport": 75,
+    "supplyTruck": 125
+  },
+  "vehicleRequest": {
+    "controller": "requestTentAndRepairWorkshop",
+    "authority": "server",
+    "requestedVehiclesSpawnEmpty": true,
+    "cargoFillChargedAtActualTransferredAmount": true,
+    "blockedPadPreventsCharge": true,
+    "spawnPadClearRadiusMeters": 6,
+    "factionPrefabs": {
+      "BLUFOR": { "lightTransport": "{47D94E1193A88497}Prefabs/Vehicles/Wheeled/M151A2/M151A2_transport.et", "supplyTruck": "{F1FBD0972FA5FE09}Prefabs/Vehicles/Wheeled/M923A1/M923A1_transport.et", "apc": "{0FBF8F010F81A4E5}Prefabs/Vehicles/Wheeled/LAV25/LAV25.et" },
+      "REDFOR": { "lightTransport": "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et", "supplyTruck": "{16C1F16C9B053801}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport.et", "apc": "{C012BB3488BEA0C2}Prefabs/Vehicles/Wheeled/BTR70/BTR70.et" },
+      "FIA": { "lightTransport": "{F7E9AA0C813EABDA}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_FIA.et", "supplyTruck": "{16E32C3ABEAFC2C6}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_FIA_transport.et", "apc": "{B47110AA1A806556}Prefabs/Vehicles/Wheeled/BTR70/BTR70_FIA.et" }
+    },
+    "tankIntegration": {
+      "status": "blockedPendingCleanLicensedAssets",
+      "reason": "Reforger 1.8 has no stock tank; the tested Workshop pair produced repeated resource errors and includes a dependency that prohibits monetization.",
+      "runtimeHookReady": true,
+      "visibleActionEnabled": false
+    }
+  },
+  "vehicleOilCosts": {
+    "technical": 5,
+    "apc": 10,
+    "tank": 16,
+    "helicopter": 12,
+    "artillery": 14
+  },
+  "vanillaPrefabs": {
+    "requestTentBLUFOR": "{6A30882656A63268}Prefabs/Structures/Military/CamoNets/US/CamoNet_Tent_US.et",
+    "requestTentREDFOR": "{A817454D4372DBCA}Prefabs/Structures/Military/CamoNets/Soviet/CamoNet_Tent_Soviet.et",
+    "requestTentFIA": "{F287B6C31BFC28AA}Prefabs/Structures/Military/CamoNets/FIA/CamoNet_Tent_FIA_01_V1.et",
+    "supplyStorageBLUFOR": "{22D2EFA80AC9DBD1}Prefabs/Compositions/Slotted/SlotFlatSmall/SupplyCache_S_US_01.et",
+    "supplyStorageREDFOR": "{D774D8C83D10DB68}Prefabs/Compositions/Slotted/SlotFlatSmall/SupplyCache_S_USSR_01.et",
+    "supplyStorageFIA": "{AB1A97B1BAE8C395}Prefabs/Compositions/Slotted/SlotFlatSmall/SupplyCache_S_FIA_01.et",
+    "arsenalBLUFOR": "{BE99D77D1155B127}Prefabs/Props/Military/Arsenal/ArsenalBoxes/US/ArsenalBox_US.et",
+    "arsenalREDFOR": "{EDE6EC8B05227E3E}Prefabs/Props/Military/Arsenal/ArsenalBoxes/USSR/ArsenalBox_USSR.et",
+    "arsenalFIA": "{39568880CC1F9CED}Prefabs/Props/Military/Arsenal/ArsenalBoxes/FIA/ArsenalBox_FIA.et",
+    "oilBarrelFilled": "{48D88E385C227340}Prefabs/Compositions/Misc/SubCompositions/Barrel_Filled_01.et",
+    "helipad": "{303D1F2871E4E4C6}Prefabs/Compositions/Misc/SubCompositions/Storage/Slotted/Storage_Helipad_01.et",
+    "repairWorkshopBLUFOR": "{C410000000000007}Prefabs/CommunityHub/Logistics/CH_VehicleWorkshop_US.et",
+    "repairWorkshopREDFOR": "{C410000000000008}Prefabs/CommunityHub/Logistics/CH_VehicleWorkshop_USSR.et",
+    "repairWorkshopFIA": "{C410000000000009}Prefabs/CommunityHub/Logistics/CH_VehicleWorkshop_FIA.et",
+    "repairWorkshopVanillaBaseBLUFOR": "{ECB8E313DFBD3415}Prefabs/Compositions/Slotted/SlotFlatSmall/VehicleMaintenance_S_US_01.et",
+    "repairWorkshopVanillaBaseREDFOR": "{1EB5949DF6738E38}Prefabs/Compositions/Slotted/SlotFlatSmall/VehicleMaintenance_S_USSR_01.et",
+    "repairWorkshopVanillaBaseFIA": "{3D72BF835223B352}Prefabs/Compositions/Slotted/SlotFlatSmall/VehicleMaintenance_S_FIA_01.et",
+    "radioRelayBLUFOR": "{7183F1A80BC18B7C}Prefabs/Props/Military/Compositions/US/RadioStation_US.et",
+    "radioRelayREDFOR": "{ABA12EC2F6D0F778}Prefabs/Props/Military/Compositions/USSR/RadioStation_USSR.et",
+    "radioRelayFIA": "{13CB32BC2782FCDB}Prefabs/Props/Military/Compositions/FIA/RadioStation_FIA.et",
+    "frontlineTask": "{1D0F815858EE24AD}Prefabs/Tasks/BaseTask.et"
+  },
+  "route": {
+    "highwayControlBaseId": "FIA_BASE_02",
+    "highwayControlName": "Highway Control - Morton Junction",
+    "mandatoryRouteEnforcement": true,
+    "openingLanes": {
+      "BLUFOR": ["BLUFOR_HQ", "FIA_BASE_01", "FIA_US_ROUTE_02", "FIA_BASE_02"],
+      "REDFOR": ["REDFOR_HQ", "FIA_RED_ROUTE_01", "FIA_RED_ROUTE_02", "FIA_BASE_02"]
+    },
+    "mainAfterJunction": ["FIA_BASE_02", "FIA_BASE_03", "FIA_MAIN_ROUTE_01", "FIA_BASE_04"],
+    "optionalEasternOutliers": ["FIA_EAST_01", "FIA_EAST_02"]
+  },
+  "playerOrganization": {
+    "testPolicy": "one large temporary group per faction",
+    "groups": { "BLUFOR": 58, "REDFOR": 58, "FIA": 12 },
+    "playerCreatedGroupsAllowed": false,
+    "futureExpansion": ["permanent squads", "mercenary groups", "PMCs", "traditional units", "milsim groups"]
+  }
+}

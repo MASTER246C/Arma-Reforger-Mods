@@ -1,0 +1,24 @@
+GameProject {
+ ID "ComHub_Performance"
+ GUID "AAE41D8E08DF6FFD"
+ TITLE "Community Hub - Performance"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "B804EDF09AAE4DA6"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+  GameProjectConfig XBOX_ONE {
+  }
+  GameProjectConfig XBOX_SERIES {
+  }
+  GameProjectConfig PS4 {
+  }
+  GameProjectConfig PS5 {
+  }
+ }
+}
+

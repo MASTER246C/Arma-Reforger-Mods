@@ -1,0 +1,54 @@
+FrameWidgetClass CH_CompassRoot {
+ ignorepointer 1
+ position 0 14
+ size 460 54
+ halign center_ref
+ valign top_ref
+ hexactpos 1
+ vexactpos 1
+ hexactsize 1
+ vexactsize 1
+ {
+  PanelWidgetClass CH_CompassBackground {
+   ignorepointer 1
+   position 0 0
+   size 1 1
+   hexactpos 0
+   vexactpos 0
+   hexactsize 0
+   vexactsize 0
+   color 0.025 0.03 0.025 0.78
+  }
+  TextWidgetClass CH_CompassTape {
+   ignorepointer 1
+   position 0 2
+   size 1 24
+   hexactpos 0
+   vexactpos 1
+   hexactsize 0
+   vexactsize 1
+   color 0.78 0.82 0.72 0.9
+   text "W  |  NW  |  N  |  NE  |  E"
+   "exact text" 1
+   "exact text size" 15
+   "text halign" center
+   "text valign" center
+  }
+  TextWidgetClass CH_CompassBearing {
+   ignorepointer 1
+   position 0 24
+   size 1 28
+   hexactpos 0
+   vexactpos 1
+   hexactsize 0
+   vexactsize 1
+   color 0.84 0.67 0.16 1
+   text "000  N"
+   "exact text" 1
+   "exact text size" 21
+   "bold text" 1
+   "text halign" center
+   "text valign" center
+  }
+ }
+}

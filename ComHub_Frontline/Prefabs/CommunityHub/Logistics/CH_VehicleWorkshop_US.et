@@ -1,0 +1,51 @@
+GenericEntity : "{ECB8E313DFBD3415}Prefabs/Compositions/Slotted/SlotFlatSmall/VehicleMaintenance_S_US_01.et" {
+ ID "C410000000000700"
+ components {
+  CH_LogisticsTerminalComponent "{C410000000000701}" {
+  }
+  ActionsManagerComponent "{C410000000000702}" {
+   ActionContexts {
+    UserActionContext "{C410000000000703}" {
+     UIInfo UIInfo "{C410000000000704}" {
+      Name "Community Hub Vehicle Requests"
+     }
+     ContextName "CH_WORKSHOP_REQUEST"
+     Position PointInfo "{C410000000000705}" {
+      Offset 0 1.2 0
+     }
+     Radius 10
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    CH_RequestLightTransportUserAction "{C410000000000706}" {
+     ParentContextList {
+      "CH_WORKSHOP_REQUEST"
+     }
+     UIInfo UIInfo "{C410000000000707}" {
+      Name "Request US Light Vehicle (75 supplies)"
+     }
+     VisibilityRange 10
+    }
+    CH_RequestSupplyTruckUserAction "{C410000000000708}" {
+     ParentContextList {
+      "CH_WORKSHOP_REQUEST"
+     }
+     UIInfo UIInfo "{C410000000000709}" {
+      Name "Request US Supply Truck (125 supplies, empty)"
+     }
+     VisibilityRange 10
+    }
+    CH_RequestArmoredVehicleUserAction "{C41000000000070A}" {
+     ParentContextList {
+      "CH_WORKSHOP_REQUEST"
+     }
+     UIInfo UIInfo "{C41000000000070B}" {
+      Name "Request US LAV-25 APC (10 oil, shared armor cap 2)"
+     }
+     VisibilityRange 10
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+SCR_LoadoutManager : "{AA4E7419A1FF65B0}Prefabs/MP/Managers/Loadouts/LoadoutManager_Base.et" {
+ ID "5D863C18351F4A88"
+ m_aPlayerLoadouts {
+  SCR_FactionPlayerLoadout "{08C93E4AB28B4FFE}" {
+   m_sLoadoutName "US Rifleman"
+   m_sLoadoutResource "{C5574DAD3956486C}Prefabs/Characters/Campaign/Final/BLUFOR/US_army/Regular/Campaign_US_Player_Rifleman.et"
+   m_sAffiliatedFaction "US"
+  }
+  SCR_FactionPlayerLoadout "{D7868452F8AB47D0}" {
+   m_sLoadoutName "USSR Rifleman"
+   m_sLoadoutResource "{9BDC3AC0BDB50019}Prefabs/Characters/Campaign/Final/OPFOR/USSR_Army/Regular/Campaign_USSR_Player_Rifleman.et"
+   m_sAffiliatedFaction "USSR"
+  }
+  CH_RandomFiaPlayerLoadout "{926F857E42244ECC}" {
+   m_sLoadoutName "COE Partisan (35% Sapper)"
+   m_sLoadoutResource "{B40BFA1A43973320}Prefabs/Characters/Campaign/Final/INDFOR/FIA/Campaign_FIA_Player.et"
+   m_sAffiliatedFaction "FIA"
+  }
+ }
+}

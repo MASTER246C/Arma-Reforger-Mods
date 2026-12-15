@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C410000000000009}Prefabs/CommunityHub/Logistics/CH_VehicleWorkshop_FIA.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+ }
+}

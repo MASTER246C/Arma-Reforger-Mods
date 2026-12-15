@@ -1,0 +1,23 @@
+GameProject {
+ ID "ComHub_Core"
+ GUID "B804EDF09AAE4DA6"
+ TITLE "Community Hub - Core"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+  GameProjectConfig XBOX_ONE {
+  }
+  GameProjectConfig XBOX_SERIES {
+  }
+  GameProjectConfig PS4 {
+  }
+  GameProjectConfig PS5 {
+  }
+ }
+}
+
